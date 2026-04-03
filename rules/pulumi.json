@@ -1,0 +1,30 @@
+{
+  "rules": [
+    {
+      "name": "pulumi-destroy",
+      "category": "infrastructure",
+      "severity": "critical",
+      "binaries": ["pulumi"],
+      "patterns": [
+        {
+          "subcommand": "destroy",
+          "message": "pulumi destroy will permanently delete all cloud resources managed by this Pulumi stack.",
+          "safe_alternative": "pulumi preview — see what would be destroyed before proceeding"
+        }
+      ]
+    },
+    {
+      "name": "pulumi-stack-rm",
+      "category": "infrastructure",
+      "severity": "critical",
+      "binaries": ["pulumi"],
+      "patterns": [
+        {
+          "subcommands": ["stack", "rm"],
+          "message": "pulumi stack rm removes the stack and its state. Any cloud resources it managed will become orphaned.",
+          "safe_alternative": "pulumi destroy first to clean up resources, then remove the stack"
+        }
+      ]
+    }
+  ]
+}

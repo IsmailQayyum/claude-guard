@@ -1,0 +1,57 @@
+{
+  "rules": [
+    {
+      "name": "terraform-destroy",
+      "category": "infrastructure",
+      "severity": "critical",
+      "binaries": ["terraform", "tf", "tofu", "opentofu"],
+      "patterns": [
+        {
+          "subcommand": "destroy",
+          "message": "terraform destroy will permanently delete all infrastructure managed by this state. This has caused production outages and data loss in real incidents.",
+          "safe_alternative": "terraform plan — review what would be destroyed before proceeding"
+        }
+      ]
+    },
+    {
+      "name": "terraform-apply-destroy",
+      "category": "infrastructure",
+      "severity": "critical",
+      "binaries": ["terraform", "tf", "tofu", "opentofu"],
+      "patterns": [
+        {
+          "subcommand": "apply",
+          "any_flags": ["-destroy", "--destroy"],
+          "message": "terraform apply -destroy is equivalent to terraform destroy. This will permanently delete infrastructure.",
+          "safe_alternative": "terraform plan -destroy — preview what would be removed first"
+        }
+      ]
+    },
+    {
+      "name": "terraform-force-unlock",
+      "category": "infrastructure",
+      "severity": "high",
+      "binaries": ["terraform", "tf", "tofu", "opentofu"],
+      "patterns": [
+        {
+          "subcommand": "force-unlock",
+          "message": "terraform force-unlock removes the state lock without verifying no operations are running. This can corrupt state if another apply is in progress.",
+          "safe_alternative": "Wait for the lock to clear, or verify no concurrent operations are running first"
+        }
+      ]
+    },
+    {
+      "name": "terraform-state-rm",
+      "category": "infrastructure",
+      "severity": "high",
+      "binaries": ["terraform", "tf", "tofu", "opentofu"],
+      "patterns": [
+        {
+          "subcommands": ["state", "rm"],
+          "message": "terraform state rm removes resources from state without destroying them — they become unmanaged and orphaned in your cloud provider.",
+          "safe_alternative": "Review what you want to remove with: terraform state list"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "rules": [
+    {
+      "name": "docker-system-prune-all",
+      "category": "docker",
+      "severity": "high",
+      "binaries": ["docker"],
+      "patterns": [
+        {
+          "subcommands": ["system", "prune"],
+          "any_flags": ["--all", "-a"],
+          "message": "docker system prune --all removes ALL stopped containers, unused networks, ALL images (not just dangling), and build cache. This can delete images that took a long time to build.",
+          "safe_alternative": "docker system df — see how much space would be freed before pruning"
+        }
+      ]
+    },
+    {
+      "name": "docker-volume-prune",
+      "category": "docker",
+      "severity": "critical",
+      "binaries": ["docker"],
+      "patterns": [
+        {
+          "subcommands": ["volume", "prune"],
+          "message": "docker volume prune removes ALL unused volumes. Any data stored in those volumes (databases, uploads, etc.) will be permanently lost.",
+          "safe_alternative": "docker volume ls — list volumes and identify which ones are safe to remove"
+        }
+      ]
+    },
+    {
+      "name": "docker-volume-rm",
+      "category": "docker",
+      "severity": "high",
+      "binaries": ["docker"],
+      "patterns": [
+        {
+          "subcommands": ["volume", "rm"],
+          "message": "docker volume rm permanently deletes Docker volumes and the data stored in them.",
+          "safe_alternative": "docker volume inspect <name> — verify volume contents before removing"
+        }
+      ]
+    }
+  ]
+}

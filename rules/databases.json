@@ -1,0 +1,123 @@
+{
+  "rules": [
+    {
+      "name": "drizzle-force-push",
+      "category": "database",
+      "severity": "critical",
+      "binaries": ["drizzle-kit"],
+      "patterns": [
+        {
+          "subcommand": "push",
+          "any_flags": ["--force", "-f"],
+          "message": "drizzle-kit push --force bypasses the interactive confirmation prompt and will apply destructive schema changes (column drops, table drops) without warning. This caused a real incident wiping 60+ production tables.",
+          "safe_alternative": "drizzle-kit push — run without --force to see the interactive confirmation"
+        }
+      ]
+    },
+    {
+      "name": "prisma-accept-data-loss",
+      "category": "database",
+      "severity": "critical",
+      "binaries": ["prisma"],
+      "patterns": [
+        {
+          "subcommands": ["db", "push"],
+          "any_flags": ["--accept-data-loss", "--force-reset"],
+          "message": "prisma db push --accept-data-loss explicitly instructs Prisma to delete data that doesn't fit the new schema. This is irreversible.",
+          "safe_alternative": "prisma migrate dev — use migrations to safely evolve the schema with rollback support"
+        }
+      ]
+    },
+    {
+      "name": "prisma-migrate-reset",
+      "category": "database",
+      "severity": "critical",
+      "binaries": ["prisma"],
+      "patterns": [
+        {
+          "subcommands": ["migrate", "reset"],
+          "message": "prisma migrate reset drops the entire database and re-applies all migrations from scratch. All data will be lost.",
+          "safe_alternative": "prisma migrate status — check migration state first"
+        }
+      ]
+    },
+    {
+      "name": "flyway-clean",
+      "category": "database",
+      "severity": "critical",
+      "binaries": ["flyway"],
+      "patterns": [
+        {
+          "subcommand": "clean",
+          "message": "flyway clean drops all objects in the database schema (tables, views, procedures, etc). This is irreversible on a real database.",
+          "safe_alternative": "flyway info — check migration state without modifying data"
+        }
+      ]
+    },
+    {
+      "name": "atlas-schema-clean",
+      "category": "database",
+      "severity": "critical",
+      "binaries": ["atlas"],
+      "patterns": [
+        {
+          "subcommands": ["schema", "clean"],
+          "message": "atlas schema clean drops all objects in the target schema. This is irreversible.",
+          "safe_alternative": "atlas schema inspect — view current schema state"
+        }
+      ]
+    },
+    {
+      "name": "atlas-migrate-down-all",
+      "category": "database",
+      "severity": "high",
+      "binaries": ["atlas"],
+      "patterns": [
+        {
+          "subcommands": ["migrate", "down"],
+          "message": "atlas migrate down will revert migrations and may cause data loss if migrations include destructive DDL.",
+          "safe_alternative": "atlas migrate status — check current migration state first"
+        }
+      ]
+    },
+    {
+      "name": "liquibase-drop-all",
+      "category": "database",
+      "severity": "critical",
+      "binaries": ["liquibase"],
+      "patterns": [
+        {
+          "subcommand": "drop-all",
+          "message": "liquibase drop-all drops all database objects. This is irreversible.",
+          "safe_alternative": "liquibase status — check pending changesets first"
+        }
+      ]
+    },
+    {
+      "name": "sequelize-undo-all",
+      "category": "database",
+      "severity": "high",
+      "binaries": ["sequelize", "sequelize-cli"],
+      "patterns": [
+        {
+          "subcommands": ["db:migrate:undo:all"],
+          "message": "sequelize db:migrate:undo:all reverts ALL migrations, potentially dropping tables and deleting all data.",
+          "safe_alternative": "sequelize db:migrate:undo — undo only the most recent migration"
+        }
+      ]
+    },
+    {
+      "name": "typeorm-schema-drop",
+      "category": "database",
+      "severity": "critical",
+      "binaries": ["typeorm"],
+      "patterns": [
+        {
+          "subcommands": ["schema:drop"],
+          "message": "typeorm schema:drop drops the entire database schema. All tables and data will be destroyed.",
+          "safe_alternative": "typeorm schema:log — show pending schema changes without applying them"
+        }
+      ]
+    }
+  ]
+}

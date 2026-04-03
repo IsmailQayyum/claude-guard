@@ -1,0 +1,43 @@
+{
+  "rules": [
+    {
+      "name": "kubectl-delete-namespace",
+      "category": "kubernetes",
+      "severity": "critical",
+      "binaries": ["kubectl", "k"],
+      "patterns": [
+        {
+          "subcommand": "delete",
+          "message": "kubectl delete can permanently remove namespaces, deployments, or persistent volumes. Deleting a namespace removes ALL resources within it.",
+          "safe_alternative": "kubectl get — list resources before deleting. Use --dry-run=client to preview."
+        }
+      ]
+    },
+    {
+      "name": "helm-uninstall",
+      "category": "kubernetes",
+      "severity": "high",
+      "binaries": ["helm"],
+      "patterns": [
+        {
+          "subcommand": "uninstall",
+          "message": "helm uninstall removes a release and all its Kubernetes resources. Persistent volumes may be deleted depending on your reclaim policy.",
+          "safe_alternative": "helm list — verify which releases exist before uninstalling"
+        }
+      ]
+    },
+    {
+      "name": "helm-delete",
+      "category": "kubernetes",
+      "severity": "high",
+      "binaries": ["helm"],
+      "patterns": [
+        {
+          "subcommand": "delete",
+          "message": "helm delete removes a release and all its Kubernetes resources.",
+          "safe_alternative": "helm list — verify which releases exist before deleting"
+        }
+      ]
+    }
+  ]
+}

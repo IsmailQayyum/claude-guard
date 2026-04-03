@@ -1,0 +1,100 @@
+{
+  "rules": [
+    {
+      "name": "git-push-force-main",
+      "category": "git",
+      "severity": "critical",
+      "binaries": ["git"],
+      "patterns": [
+        {
+          "subcommand": "push",
+          "any_flags": ["--force", "-f", "--force-with-lease"],
+          "message": "Force-pushing rewrites remote history and can permanently destroy commits that collaborators have based work on.",
+          "safe_alternative": "git push — push normally, or resolve the divergence with git pull --rebase first"
+        }
+      ]
+    },
+    {
+      "name": "git-reset-hard",
+      "category": "git",
+      "severity": "high",
+      "binaries": ["git"],
+      "patterns": [
+        {
+          "subcommand": "reset",
+          "any_flags": ["--hard"],
+          "message": "git reset --hard discards all uncommitted changes permanently. There is no undo.",
+          "safe_alternative": "git stash — save changes temporarily before resetting"
+        }
+      ]
+    },
+    {
+      "name": "git-clean-force",
+      "category": "git",
+      "severity": "high",
+      "binaries": ["git"],
+      "patterns": [
+        {
+          "subcommand": "clean",
+          "any_flags": ["-f", "--force", "-fd", "-fx", "-fdx"],
+          "message": "git clean -f permanently deletes untracked files. These cannot be recovered.",
+          "safe_alternative": "git clean -n — preview which files would be deleted (dry run)"
+        }
+      ]
+    },
+    {
+      "name": "git-checkout-discard",
+      "category": "git",
+      "severity": "high",
+      "binaries": ["git"],
+      "patterns": [
+        {
+          "subcommand": "checkout",
+          "any_flags": ["--"],
+          "message": "git checkout -- discards all unstaged changes to tracked files. This cannot be undone.",
+          "safe_alternative": "git stash — preserve changes before switching"
+        }
+      ]
+    },
+    {
+      "name": "git-branch-delete-force",
+      "category": "git",
+      "severity": "medium",
+      "binaries": ["git"],
+      "patterns": [
+        {
+          "subcommand": "branch",
+          "any_flags": ["-D"],
+          "message": "git branch -D force-deletes a branch even if it has unmerged commits. Those commits may become inaccessible.",
+          "safe_alternative": "git branch -d — use lowercase -d which only deletes if fully merged"
+        }
+      ]
+    },
+    {
+      "name": "git-stash-drop",
+      "category": "git",
+      "severity": "medium",
+      "binaries": ["git"],
+      "patterns": [
+        {
+          "subcommands": ["stash", "drop"],
+          "message": "git stash drop permanently removes a stash entry. The saved changes cannot be recovered.",
+          "safe_alternative": "git stash list — verify which stash you want to remove before dropping"
+        }
+      ]
+    },
+    {
+      "name": "git-stash-clear",
+      "category": "git",
+      "severity": "high",
+      "binaries": ["git"],
+      "patterns": [
+        {
+          "subcommands": ["stash", "clear"],
+          "message": "git stash clear permanently removes ALL stash entries. This cannot be undone.",
+          "safe_alternative": "git stash list — review all stash entries first"
+        }
+      ]
+    }
+  ]
+}

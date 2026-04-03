@@ -1,0 +1,84 @@
+{
+  "rules": [
+    {
+      "name": "aws-s3-rm-recursive",
+      "category": "aws",
+      "severity": "critical",
+      "binaries": ["aws"],
+      "patterns": [
+        {
+          "subcommands": ["s3", "rm"],
+          "any_flags": ["--recursive"],
+          "message": "aws s3 rm --recursive will permanently delete all matching S3 objects. S3 versioning may provide recovery if enabled, but this is not guaranteed.",
+          "safe_alternative": "aws s3 ls <path> — list objects before deleting"
+        }
+      ]
+    },
+    {
+      "name": "aws-s3-rb-force",
+      "category": "aws",
+      "severity": "critical",
+      "binaries": ["aws"],
+      "patterns": [
+        {
+          "subcommands": ["s3", "rb"],
+          "any_flags": ["--force"],
+          "message": "aws s3 rb --force deletes an S3 bucket and ALL its contents. This is irreversible.",
+          "safe_alternative": "aws s3 ls s3://<bucket> — list contents before deleting"
+        }
+      ]
+    },
+    {
+      "name": "aws-rds-delete-db",
+      "category": "aws",
+      "severity": "critical",
+      "binaries": ["aws"],
+      "patterns": [
+        {
+          "subcommands": ["rds", "delete-db-instance"],
+          "message": "aws rds delete-db-instance permanently deletes an RDS instance. Without a final snapshot, data cannot be recovered.",
+          "safe_alternative": "Always include --no-skip-final-snapshot and name a final snapshot"
+        }
+      ]
+    },
+    {
+      "name": "aws-ec2-terminate",
+      "category": "aws",
+      "severity": "critical",
+      "binaries": ["aws"],
+      "patterns": [
+        {
+          "subcommands": ["ec2", "terminate-instances"],
+          "message": "aws ec2 terminate-instances permanently terminates EC2 instances. Instance store volumes will be lost.",
+          "safe_alternative": "aws ec2 stop-instances — stop instead of terminate if the instance needs to be recoverable"
+        }
+      ]
+    },
+    {
+      "name": "aws-dynamodb-delete-table",
+      "category": "aws",
+      "severity": "critical",
+      "binaries": ["aws"],
+      "patterns": [
+        {
+          "subcommands": ["dynamodb", "delete-table"],
+          "message": "aws dynamodb delete-table permanently deletes a DynamoDB table and ALL its data. Point-in-time recovery (PITR) may allow restoration if it was enabled.",
+          "safe_alternative": "aws dynamodb describe-table — verify which table before deleting"
+        }
+      ]
+    },
+    {
+      "name": "aws-lambda-delete-function",
+      "category": "aws",
+      "severity": "high",
+      "binaries": ["aws"],
+      "patterns": [
+        {
+          "subcommands": ["lambda", "delete-function"],
+          "message": "aws lambda delete-function permanently removes the Lambda function and all its versions and aliases.",
+          "safe_alternative": "aws lambda get-function — verify function details before deleting"
+        }
+      ]
+    }
+  ]
+}

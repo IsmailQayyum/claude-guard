@@ -1,0 +1,29 @@
+{
+  "rules": [
+    {
+      "name": "rm-rf-non-temp",
+      "category": "filesystem",
+      "severity": "critical",
+      "binaries": ["rm"],
+      "patterns": [
+        {
+          "any_flags": ["-rf", "-fr", "-r", "--recursive"],
+          "message": "Recursive deletion with rm -rf is irreversible. Files deleted this way bypass the trash and are gone permanently.",
+          "safe_alternative": "Move to trash with: trash <path> — or preview with: find <path> -type f | head -20"
+        }
+      ]
+    },
+    {
+      "name": "shred-file",
+      "category": "filesystem",
+      "severity": "critical",
+      "binaries": ["shred"],
+      "patterns": [
+        {
+          "message": "shred overwrites file data making it unrecoverable. This is irreversible.",
+          "safe_alternative": "Verify the file path before shredding"
+        }
+      ]
+    }
+  ]
+}
